@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>辛LIFE AI 소개</title>
+<meta name="description" content="경험과 지혜가 콘텐츠가 되고, 누군가의 인생 2막을 밝히는 브랜드 — 辛LIFE AI. 7일 자기성찰 노트, AI 사주·인생 리포트, 운의 흐름 아카이브.">
+<style>
+  /* ── 토큰: 7일 자기성찰 노트 PDF와 같은 값 ───────────────── */
+  :root{
+    color-scheme: light dark;
+    --paper:#FFFCF7;
+    --panel:#FDF3E9;
+    --panel-2:#FBE7D2;
+    --ink:#2F2C29;
+    --body-c:#3E3A36;
+    --muted:#7A7169;
+    --faint:#A89E94;
+    --hair:#E7DCCF;
+    --line:#D5C9BC;
+    --orange:#E86A17;
+    --deep:#B4560F;
+    --amber:#F59E0B;
+    --shadow:0 1px 2px rgba(47,44,41,.05), 0 18px 34px -24px rgba(47,44,41,.34);
+
+    --display:"Hahmlet","Noto Serif KR","Nanum Myeongjo",serif;
+    --sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    --latin:"Bodoni Moda","Times New Roman",serif;
+    --maxw:1080px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#17120E;
+      --panel:#211A14;
+      --panel-2:#2C2118;
+      --ink:#F4EDE4;
+      --body-c:#DCD2C5;
+      --muted:#B0A498;
+      --faint:#8B7F72;
+      --hair:#33291F;
+      --line:#463829;
+      --orange:#F08239;
+      --deep:#FFA45C;
+      --amber:#EFAE4A;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 20px 40px -26px rgba(0,0,0,.95);
+    }
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--body-c);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.75;
+    letter-spacing:-0.01em;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(28px + env(safe-area-inset-bottom));
+    overflow-x:clip;
+  }
+  a{color:inherit;}
+  ::selection{background:var(--panel-2);color:var(--ink);}
+
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 22px;}
+  @media (min-width:760px){ .wrap{padding:0 44px;} }
+
+  /* ── 상단 바 ────────────────────────────────────────────── */
+  .hdr{
+    position:sticky;top:0;z-index:30;
+    background:var(--paper);
+    background:color-mix(in srgb, var(--paper) 86%, transparent);
+    -webkit-backdrop-filter:blur(14px) saturate(1.1);
+    backdrop-filter:blur(14px) saturate(1.1);
+    border-bottom:1px solid var(--hair);
+    padding-top:env(safe-area-inset-top);
+  }
+  .hdr .wrap{display:flex;align-items:center;gap:14px;height:56px;}
+  .wm{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:16px;
+    letter-spacing:.14em;
+    color:var(--ink);
+    text-decoration:none;
+    white-space:nowrap;
+    display:inline-flex;align-items:baseline;gap:.32em;
+  }
+  .wm .han{color:var(--orange);}
+  .wm .ai{font-family:var(--latin);font-size:.72em;letter-spacing:.16em;color:var(--muted);font-weight:400;}
+  .nav{display:none;margin-left:auto;gap:26px;font-size:13.5px;color:var(--muted);letter-spacing:.01em;}
+  .nav a{text-decoration:none;position:relative;padding:4px 0;}
+  .nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--orange);transition:right .28s ease;}
+  .nav a:hover, .nav a:focus-visible{color:var(--ink);}
+  .nav a:hover::after, .nav a:focus-visible::after{right:0;}
+  .hdr-cta{
+    margin-left:auto;font-size:13px;text-decoration:none;color:var(--orange);
+    border:1px solid var(--line);
+    border-color:color-mix(in srgb, var(--orange) 42%, transparent);
+    border-radius:999px;padding:6px 14px;white-space:nowrap;
+  }
+  @media (min-width:860px){
+    .nav{display:flex;}
+    .hdr-cta{margin-left:26px;}
+  }
+
+  /* ── 히어로 ─────────────────────────────────────────────── */
+  .hero{position:relative;padding:52px 0 40px;overflow:hidden;}
+  .hero::before{ /* 표지의 오렌지 책등 */
+    content:"";position:absolute;left:0;top:0;width:6px;height:100%;
+    background:linear-gradient(180deg,var(--orange),var(--deep));
+    opacity:.9;
+  }
+  .hero .wrap{position:relative;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;letter-spacing:.14em;
+    color:var(--muted);margin:0 0 18px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--orange);}
+  .eyebrow .num{font-family:var(--latin);letter-spacing:.2em;}
+  .brandmark{
+    font-family:var(--display);font-weight:600;
+    font-size:clamp(26px,7.4vw,40px);
+    letter-spacing:.16em;color:var(--ink);margin:0 0 22px;
+    display:flex;align-items:baseline;gap:.14em;
+  }
+  .brandmark .han{color:var(--orange);}
+  .brandmark .ai{font-family:var(--latin);font-weight:400;font-size:.62em;letter-spacing:.2em;color:var(--muted);}
+  h1{
+    font-family:var(--display);font-weight:500;
+    font-size:clamp(26px,7vw,46px);
+    line-height:1.42;letter-spacing:-0.025em;
+    color:var(--ink);margin:0 0 22px;max-width:19em;
+    word-break:keep-all;
+  }
+  .hl{
+    background:linear-gradient(to top, rgba(245,158,11,.42) 0 10%, transparent 10%);
+    -webkit-box-decoration-break:clone;box-decoration-break:clone;
+    padding:0 .04em;
+  }
+  .lead{font-size:15.5px;line-height:1.9;color:var(--body-c);margin:0 0 30px;max-width:34em;word-break:keep-all;}
+  .cta-row{display:flex;flex-wrap:wrap;gap:10px;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+    font-family:var(--sans);font-size:14.5px;font-weight:600;letter-spacing:0;
+    text-decoration:none;border-radius:2px;padding:13px 22px;
+    border:1px solid transparent;cursor:pointer;
+    transition:transform .18s ease, background .18s ease, border-color .18s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{background:var(--orange);color:#FFF9F2;border-color:var(--orange);}
+  .btn-primary:hover{background:var(--deep);border-color:var(--deep);}
+  @media (prefers-color-scheme: dark){ .btn-primary{color:#1A1209;} }
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line);}
+  .btn-ghost:hover{border-color:var(--ink);}
+  .hero-meta{
+    margin:26px 0 0;font-size:12px;letter-spacing:.06em;color:var(--faint);
+  }
+  .hero-meta b{font-weight:500;color:var(--muted);}
+  .hero-meta .num{font-family:var(--latin);letter-spacing:.1em;}
+
+  /* 표지 목업 */
+  .cover{
+    position:relative;margin:34px 0 0;padding:26px 22px 22px;
+    background:var(--paper);
+    border:1px solid var(--hair);
+    box-shadow:var(--shadow);
+    max-width:340px;
+  }
+  .cover::after{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
+    background:linear-gradient(180deg,var(--orange),var(--deep));
+  }
+  .cover .c-wm{font-family:var(--display);font-size:12px;letter-spacing:.18em;color:var(--orange);}
+  .cover .c-wm .ai{font-family:var(--latin);font-size:.75em;color:var(--muted);letter-spacing:.14em;}
+  .cover .c-rule{height:1px;background:var(--hair);margin:12px 0 22px;}
+  .cover .c-num{font-family:var(--display);font-size:38px;line-height:1;color:var(--ink);margin:0 0 6px;letter-spacing:.02em;}
+  .cover .c-ti{font-family:var(--display);font-size:22px;line-height:1.4;color:var(--ink);margin:0 0 16px;letter-spacing:-0.01em;}
+  .cover .c-sub{font-size:12px;line-height:1.7;color:var(--muted);margin:0;word-break:keep-all;}
+  .cover .c-blob{
+    position:absolute;right:-26px;bottom:34px;width:132px;height:132px;border-radius:50%;
+    background:var(--panel-2);opacity:.75;z-index:0;
+  }
+  .cover .c-inner{position:relative;z-index:1;}
+  @media (max-width:400px){
+    .cover .c-blob{right:-12px;bottom:26px;width:108px;height:108px;}
+  }
+  @media (min-width:900px){
+    .hero{padding:76px 0 64px;}
+    .hero::before{display:none;}
+    .hero .wrap::before{
+      content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;
+      background:linear-gradient(180deg,var(--orange),var(--deep));
+    }
+    .hero-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:56px;align-items:start;}
+    .cover{margin-top:74px;}
+  }
+
+  /* ── 한 줄 인용 ─────────────────────────────────────────── */
+  .pull{
+    margin:0;padding:20px 22px;background:var(--panel);
+    border-left:4px solid var(--orange);border-radius:0;
+    font-family:var(--display);font-size:16px;line-height:1.8;color:var(--ink);
+    word-break:keep-all;
+  }
+  .pull cite{display:block;margin-top:8px;font-family:var(--sans);font-style:normal;font-size:11.5px;color:var(--muted);letter-spacing:.02em;}
+
+  /* ── 섹션 공통 ──────────────────────────────────────────── */
+  section{padding:56px 0;scroll-margin-top:70px;}
+  .sec-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:34px;}
+  .sec-no{
+    font-family:var(--latin);font-size:13px;letter-spacing:.14em;color:var(--orange);
+    padding-top:.55em;flex:none;
+  }
+  .sec-head h2{
+    font-family:var(--display);font-weight:500;font-size:clamp(21px,5.2vw,30px);
+    line-height:1.45;letter-spacing:-0.025em;color:var(--ink);margin:0 0 8px;word-break:keep-all;
+  }
+  .sec-head p{margin:0;font-size:14px;line-height:1.85;color:var(--muted);max-width:36em;word-break:keep-all;}
+
+  /* ── 서비스 ─────────────────────────────────────────────── */
+  .svc{display:grid;gap:0;}
+  .svc-item{padding:26px 0;border-top:1px solid var(--hair);}
+  .svc-item:first-child{border-top:1px solid var(--line);}
+  .svc-no{display:block;font-family:var(--latin);font-size:20px;line-height:1;color:var(--orange);padding:0 0 10px;}
+  .svc-item h3{
+    font-family:var(--display);font-weight:600;font-size:17.5px;line-height:1.5;
+    color:var(--ink);margin:0 0 6px;letter-spacing:-0.02em;word-break:keep-all;
+  }
+  .svc-item p{margin:0 0 10px;font-size:14px;line-height:1.85;color:var(--body-c);word-break:keep-all;}
+  .tag{
+    display:inline-block;font-size:10.5px;letter-spacing:.06em;padding:3px 9px;border-radius:2px;
+    border:1px solid var(--line);color:var(--muted);background:transparent;white-space:nowrap;
+  }
+  .tag-live{background:var(--orange);border-color:var(--orange);color:#FFF9F2;}
+  @media (prefers-color-scheme: dark){ .tag-live{color:#1A1209;} }
+  @media (min-width:820px){
+    .svc{grid-template-columns:repeat(3,1fr);gap:0 30px;}
+    .svc-item{padding:0;border-top:0;}
+    .svc-item:first-child{border-top:0;}
+    .svc-item > div{padding:20px 0 0;border-top:2px solid var(--line);}
+    .svc-item .svc-no{padding:0 0 12px;font-size:22px;}
+  }
+
+  /* ── 특징 ───────────────────────────────────────────────── */
+  .feat{display:grid;gap:16px;}
+  .feat-item{
+    padding:22px 22px 20px;background:var(--panel);border-radius:2px;
+    border-left:2px solid var(--orange);
+  }
+  .feat-item h3{
+    font-family:var(--display);font-weight:600;font-size:16px;color:var(--ink);
+    margin:0 0 8px;letter-spacing:-0.02em;word-break:keep-all;
+  }
+  .feat-item p{margin:0;font-size:13.5px;line-height:1.85;color:var(--body-c);word-break:keep-all;}
+  @media (min-width:820px){ .feat{grid-template-columns:repeat(3,1fr);} }
+
+  /* ── 비교 ───────────────────────────────────────────────── */
+  .cmp{margin-top:36px;border-top:1px solid var(--line);}
+  .cmp-row{
+    display:grid;grid-template-columns:1fr;gap:0;
+    padding:20px 0;border-bottom:1px solid var(--hair);
+  }
+  .cmp-k{
+    font-size:11.5px;letter-spacing:.08em;color:var(--faint);
+    padding-bottom:10px;
+  }
+  .cmp-cell{font-size:13.5px;line-height:1.8;color:var(--body-c);padding:6px 0;word-break:keep-all;}
+  .cmp-cell .who{
+    display:inline-block;font-size:10.5px;letter-spacing:.04em;
+    color:var(--muted);margin-right:8px;vertical-align:1px;
+  }
+  .cmp-cell.ours{color:var(--ink);}
+  .cmp-cell.ours .who{color:var(--orange);font-weight:600;}
+  @media (min-width:760px){
+    .cmp-row{grid-template-columns:132px 1fr 1fr;gap:0 26px;align-items:start;padding:22px 0;}
+    .cmp-k{padding:2px 0 0;}
+    .cmp-cell{padding:0;}
+    .cmp-cell .who{display:block;margin:0 0 4px;}
+  }
+  .disclaimer{
+    margin:20px 0 0;font-size:12.5px;line-height:1.8;color:var(--muted);
+    padding:14px 16px;border:1px dashed var(--line);word-break:keep-all;
+  }
+
+  /* ── 노트 미리보기 ──────────────────────────────────────── */
+  .note{background:var(--panel);}
+  .note-grid{display:grid;gap:28px;}
+  .days{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);}
+  .days li{
+    display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:baseline;
+    padding:11px 0;border-bottom:1px solid var(--hair);
+    font-size:14px;color:var(--body-c);word-break:keep-all;
+  }
+  .days .d-no{font-family:var(--latin);font-size:12px;letter-spacing:.08em;color:var(--orange);}
+  .days .d-sub{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;}
+  .qbox{display:grid;gap:10px;margin-bottom:22px;}
+  .qbox .q{
+    font-family:var(--display);font-size:14.5px;line-height:1.75;color:var(--ink);
+    padding-left:16px;border-left:1px solid var(--orange);word-break:keep-all;
+  }
+  .note-meta{
+    display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:var(--muted);
+    margin:0 0 22px;padding-top:14px;border-top:1px solid var(--line);
+  }
+  @media (min-width:860px){
+    .note-grid{grid-template-columns:1.1fr .9fr;gap:52px;align-items:start;}
+  }
+
+  /* ── 문의 폼 ────────────────────────────────────────────── */
+  /* ── 가격·신청 ─────────────────────────────────────── */
+  .buy{margin:30px 0 0;padding:24px 22px;background:var(--panel);border-left:3px solid var(--orange);}
+  .buy-price{font-family:var(--display);font-size:25px;line-height:1.3;color:var(--ink);margin:0 0 10px;letter-spacing:-0.02em;}
+  .buy-price .num{font-family:var(--latin);letter-spacing:.02em;}
+  .buy-sub{font-family:var(--sans);font-size:12px;color:var(--muted);letter-spacing:0;}
+  .buy-line{margin:0 0 18px;font-size:13px;line-height:1.9;color:var(--body-c);word-break:keep-all;}
+  .buy-note{margin:12px 0 0;font-size:12px;line-height:1.8;color:var(--faint);word-break:keep-all;}
+
+  .form{max-width:620px;}
+  .form-row{margin-bottom:22px;}
+  .form-row > .lbl{
+    display:block;font-size:12px;letter-spacing:.08em;color:var(--muted);
+    margin-bottom:10px;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{position:relative;}
+  .chip input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;}
+  .chip span{
+    display:inline-block;font-size:13px;padding:8px 13px;border-radius:999px;
+    border:1px solid var(--line);color:var(--body-c);background:transparent;
+    cursor:pointer;transition:all .16s ease;
+  }
+  .chip input:checked + span{border-color:var(--orange);background:var(--orange);color:#FFF9F2;}
+  @media (prefers-color-scheme: dark){ .chip input:checked + span{color:#1A1209;} }
+  .chip input:focus-visible + span{outline:2px solid var(--orange);outline-offset:2px;}
+  input[type="text"], textarea{
+    width:100%;font-family:var(--sans);font-size:15px;line-height:1.7;color:var(--ink);
+    background:var(--paper);border:1px solid var(--line);border-radius:2px;
+    padding:12px 14px;-webkit-appearance:none;appearance:none;
+  }
+  textarea{min-height:108px;resize:vertical;}
+  input[type="text"]:focus, textarea:focus{
+    outline:none;border-color:var(--orange);
+    box-shadow:0 0 0 3px color-mix(in srgb, var(--orange) 14%, transparent);
+  }
+  input::placeholder, textarea::placeholder{color:var(--faint);}
+  .sent{
+    display:none;align-items:center;gap:8px;margin:14px 0 0;
+    font-size:12.5px;color:var(--muted);
+  }
+  .sent.on{display:flex;}
+  .sent .dot{width:6px;height:6px;border-radius:50%;background:var(--orange);flex:none;}
+  .form-note{margin:16px 0 0;font-size:12px;line-height:1.8;color:var(--faint);word-break:keep-all;}
+
+  /* ── 푸터 ───────────────────────────────────────────────── */
+  footer{
+    border-top:1px solid var(--hair);
+    padding:38px 0 calc(30px + env(safe-area-inset-bottom));
+    margin-top:20px;
+  }
+  .foot-wm{
+    font-family:var(--display);font-size:15px;letter-spacing:.16em;color:var(--ink);
+    display:flex;align-items:baseline;gap:.3em;margin:0 0 10px;
+  }
+  .foot-wm .han{color:var(--orange);}
+  .foot-wm .ai{font-family:var(--latin);font-size:.7em;color:var(--muted);letter-spacing:.16em;}
+  .foot-line{margin:0 0 22px;font-size:13px;color:var(--muted);word-break:keep-all;}
+  .foot-links{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12.5px;margin-bottom:26px;}
+  .foot-links a{text-decoration:none;color:var(--body-c);border-bottom:1px solid var(--hair);padding-bottom:1px;}
+  .foot-links a:hover{color:var(--orange);border-color:var(--orange);}
+  .cr{font-family:var(--latin);font-size:10.5px;letter-spacing:.18em;color:var(--faint);margin:0;text-transform:uppercase;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="wm" href="#top"><span class="han">辛</span>LIFE<span class="ai">AI</span></a>
+    <nav class="nav" aria-label="차례">
+      <a href="#service">서비스</a>
+      <a href="#report">AI 리포트</a>
+      <a href="#note">7일 노트</a>
+      <a href="#contact">문의</a>
+    </nav>
+    <a class="hdr-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeeCTcxlWtOw00zxIP3qrGGZjK8WWVDPZGpYi9JX-rhT2J8zA/viewform" target="_blank" rel="noopener">리포트 신청 ↗</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 히어로 -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">인생 2막의 기록 <span class="num">· 2026</span></p>
+          <p class="brandmark"><span class="han">辛</span>LIFE<span class="ai">AI</span></p>
+          <h1>경험과 지혜가 콘텐츠가 되고, <span class="hl">누군가의 인생 2막</span>을 밝히는 브랜드</h1>
+          <p class="lead">지나온 세월이 남긴 것들은 사라지지 않습니다. 다만 아직 정리되지 않았을 뿐입니다. 辛LIFE AI는 그 기록을 질문으로 바꾸고, 다시 누군가에게 건넬 수 있는 글로 만듭니다.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeeCTcxlWtOw00zxIP3qrGGZjK8WWVDPZGpYi9JX-rhT2J8zA/viewform" target="_blank" rel="noopener">인생 2막 리포트 신청 · 14,900원</a>
+            <a class="btn btn-ghost" href="#note">7일 자기성찰 노트 보기</a>
+          </div>
+          <p class="hero-meta">하루 <span class="num">15</span>분 · 일곱 번의 질문 · <b>일주일의 기록</b></p>
+        </div>
+
+        <div class="cover" aria-hidden="true">
+          <div class="c-blob"></div>
+          <div class="c-inner">
+            <p class="c-wm">辛LIFE <span class="ai">AI</span></p>
+            <div class="c-rule"></div>
+            <p class="c-num">7일</p>
+            <p class="c-ti">자기성찰 노트</p>
+            <p class="c-sub">경험과 지혜로 채우는<br>인생 2막의 일주일</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <blockquote class="pull">
+      잘 쓰려고 하지 않아도 괜찮습니다. 오늘의 한 줄이면 충분합니다.
+      <cite>— 7일 자기성찰 노트, 사용 안내에서</cite>
+    </blockquote>
+  </div>
+
+  <!-- 01 서비스 -->
+  <section id="service">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">01</span>
+        <div>
+          <h2>지금 하고 있는 세 가지</h2>
+          <p>크게 벌이지 않고, 하나씩 실제로 만들며 늘려 갑니다. 지금 손에 있는 것부터.</p>
+        </div>
+      </div>
+
+      <div class="svc">
+        <article class="svc-item">
+          <div>
+            <span class="svc-no">01</span>
+            <h3>7일 자기성찰 노트</h3>
+            <p>하루 15분, 일곱 가지 질문으로 인생 2막을 정리하는 워크북입니다. A4 열 쪽, 인쇄해서 손으로 씁니다.</p>
+            <span class="tag tag-live">시제품 완성</span>
+          </div>
+        </article>
+        <article class="svc-item">
+          <div>
+            <span class="svc-no">02</span>
+            <h3>인생 2막 리포트</h3>
+            <p>여덟 글자와 지금의 시간을 겹쳐 읽는 사주·인생 리포트입니다. 지금의 흐름을 읽고, 이번 달 할 일까지 함께 적습니다. 14,900원.</p>
+            <span class="tag tag-live">판매 중 · 14,900원</span>
+          </div>
+        </article>
+        <article class="svc-item">
+          <div>
+            <span class="svc-no">03</span>
+            <h3>운의 흐름 아카이브</h3>
+            <p>블로그와 Threads에 매주 쌓이는 기록입니다. 삶의 지혜와 운의 흐름을 짧은 글로 나눕니다.</p>
+            <span class="tag">연재 중</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 AI 리포트 -->
+  <section id="report" style="padding-top:8px;">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">02</span>
+        <div>
+          <h2>인생 2막 리포트</h2>
+          <p>사주 원국과 지금의 흐름을 담은 A4 16쪽 리포트입니다. 담백하고 따뜻한 문체로, 단정하지 않고 곁에서 읽어 드립니다.</p>
+        </div>
+      </div>
+
+      <div class="feat">
+        <div class="feat-item">
+          <h3>여덟 글자를 여러 각도에서</h3>
+          <p>한 가지 해석에 기대지 않습니다. 년·월·일·시 여덟 글자를 재물, 관계, 일의 관점으로 나누어 함께 봅니다.</p>
+        </div>
+        <div class="feat-item">
+          <h3>한자 대신 한눈에</h3>
+          <p>어려운 한자와 술어 대신, 지금의 흐름을 알아보기 쉬운 도표와 짧은 문장으로 정리합니다.</p>
+        </div>
+        <div class="feat-item">
+          <h3>읽고 끝나지 않게</h3>
+          <p>"올해는 이런 해입니다"에서 멈추지 않고, 이번 달에 해볼 수 있는 작은 행동까지 함께 적습니다.</p>
+        </div>
+      </div>
+
+      <div class="cmp">
+        <div class="cmp-row">
+          <div class="cmp-k">해석의 폭</div>
+          <div class="cmp-cell"><span class="who">일반 사주풀이</span>한 사람의 해석을 그대로 읽습니다.</div>
+          <div class="cmp-cell ours"><span class="who">辛LIFE AI</span>여덟 글자를 재물·관계·일로 나누어 함께 봅니다.</div>
+        </div>
+        <div class="cmp-row">
+          <div class="cmp-k">읽는 방식</div>
+          <div class="cmp-cell"><span class="who">일반 사주풀이</span>긴 글과 용어가 많아 해석이 필요합니다.</div>
+          <div class="cmp-cell ours"><span class="who">辛LIFE AI</span>짧은 문장과 도표로 지금의 흐름부터 보여 줍니다.</div>
+        </div>
+        <div class="cmp-row">
+          <div class="cmp-k">읽고 난 뒤</div>
+          <div class="cmp-cell"><span class="who">일반 사주풀이</span>"그런 해입니다"에서 끝납니다.</div>
+          <div class="cmp-cell ours"><span class="who">辛LIFE AI</span>이번 달에 해볼 작은 행동을 함께 적습니다.</div>
+        </div>
+      </div>
+
+      <div class="buy">
+        <p class="buy-price"><span class="num">14,900</span>원 <span class="buy-sub">· PDF 16쪽 · 결제는 크몽에서</span></p>
+        <p class="buy-line">사주 원국과 오행 분석 / 나의 결 / 일과 재물 / 건강과 생활 / 가족과 마음 / 고민 한 가지 답변 / 2026~2027년 흐름 / 이번 달 할 일 세 가지 / 7일 자기성찰 노트 증정</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeeCTcxlWtOw00zxIP3qrGGZjK8WWVDPZGpYi9JX-rhT2J8zA/viewform" target="_blank" rel="noopener">신청서 작성하기</a>
+          <a class="btn btn-ghost" href="#contact">샘플이 궁금합니다</a>
+        </div>
+        <p class="buy-note">신청서를 쓰시면 크몽에서 결제하실 수 있게 안내드리고, 3일 안에 PDF로 보내 드립니다.</p>
+      </div>
+
+      <p class="disclaimer">리포트는 참고용이며, 의료·투자·법률 판단을 대신하지 않습니다. 신청서에 적어 주신 생년월일시는 리포트 작성과 발송에만 사용하고 발송 후 90일이 지나면 삭제합니다.</p>
+    </div>
+  </section>
+
+  <!-- 03 7일 노트 -->
+  <section id="note" class="note">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">03</span>
+        <div>
+          <h2>일주일이면, 정리됩니다</h2>
+          <p>7일 자기성찰 노트 — 일곱 번의 질문에 하루 한 장씩 답하면, 흩어져 있던 경험이 건넬 수 있는 지혜로 바뀝니다.</p>
+        </div>
+      </div>
+
+      <div class="note-grid">
+        <div>
+          <ul class="days">
+            <li><span class="d-no">DAY 1</span><span>내가 걸어온 길<span class="d-sub">경험과 자산 돌아보기</span></span></li>
+            <li><span class="d-no">DAY 2</span><span>오늘의 감사와 마음 챙김<span class="d-sub">감사 세 가지, 하루 한 번</span></span></li>
+            <li><span class="d-no">DAY 3</span><span>나를 움직이는 진짜 꿈<span class="d-sub">소망·야망·욕망·대망</span></span></li>
+            <li><span class="d-no">DAY 4</span><span>남에게 건넬 수 있는 나의 지혜<span class="d-sub">한 사람에게 건네는 한 가지</span></span></li>
+            <li><span class="d-no">DAY 5</span><span>비우고 내려놓을 것<span class="d-sub">지금 짐이 되는 것 정리하기</span></span></li>
+            <li><span class="d-no">DAY 6</span><span>내일 당장 실행할 작은 행동<span class="d-sub">미루지 않을 만큼 작게</span></span></li>
+            <li><span class="d-no">DAY 7</span><span>일주일을 닫으며<span class="d-sub">다음 주 나에게 보내는 한 문장</span></span></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="qbox">
+            <p class="q">"요즘 나를 가장 자주 웃게 하는 것은 무엇인가요?"</p>
+            <p class="q">"지난 한 달 동안, 누군가에게 알려 주고 싶었던 내 경험은 무엇인가요?"</p>
+          </div>
+          <p class="note-meta">
+            <span>A4 열 쪽</span><span>하루 15분 (아침 5분 · 저녁 10분)</span><span>인쇄해서 쓰는 워크북</span>
+          </p>
+          <a class="btn btn-primary" href="#contact" data-pick="note">출시 알림 받기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 문의 -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">04</span>
+        <div>
+          <h2>신청과 문의</h2>
+          <p>리포트는 신청서를 먼저 작성하시고, 크몽에서 결제하시면 됩니다. 궁금한 점은 아래에 남겨 주세요.</p>
+        </div>
+      </div>
+
+      <form class="form" id="f" autocomplete="off" novalidate>
+        <div class="form-row">
+          <span class="lbl">관심 있는 것</span>
+          <div class="chips" role="radiogroup" aria-label="관심 서비스">
+            <label class="chip"><input type="radio" name="svc" value="7일 자기성찰 노트"><span>7일 자기성찰 노트</span></label>
+            <label class="chip"><input type="radio" name="svc" value="인생 2막 리포트"><span>인생 2막 리포트</span></label>
+            <label class="chip"><input type="radio" name="svc" value="둘 다 궁금합니다"><span>둘 다 궁금합니다</span></label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="lbl" for="nm">이름 또는 부르는 이름 <span style="letter-spacing:0">(선택)</span></label>
+          <input type="text" id="nm" name="nm" placeholder="예: 종윤" maxlength="40">
+        </div>
+
+        <div class="form-row">
+          <label class="lbl" for="mm">남기실 말</label>
+          <textarea id="mm" name="mm" placeholder="궁금한 점, 받고 싶은 소식, 시제품을 써 보고 느낀 점을 자유롭게 적어 주세요." maxlength="600"></textarea>
+        </div>
+
+        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeeCTcxlWtOw00zxIP3qrGGZjK8WWVDPZGpYi9JX-rhT2J8zA/viewform" target="_blank" rel="noopener">신청서 작성하기 (Google Form)</a>
+        <p class="sent" id="sent"><span class="dot"></span><span>적은 내용은 이 화면에 저장됩니다.</span></p>
+        <p class="form-note">신청서는 새 창에서 열립니다. 위의 메모는 Pickle 앱에서 열었을 때 「Pickle에 전달하기」 버튼으로 그대로 전해집니다.</p>
+        <a class="btn btn-ghost" id="send" href="prompt:신라이프 홈페이지에서 문의를 남겼어요 — 저장된 관심 서비스와 메모를 확인해 주세요." style="margin-top:10px">Pickle에 전달하기</a>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-wm"><span class="han">辛</span>LIFE<span class="ai">AI</span></p>
+    <p class="foot-line">경험과 지혜로 채우는 인생 2막</p>
+    <div class="foot-links">
+      <a href="https://shinlife99.blogspot.com/" target="_blank" rel="noopener">블로그 · shinlife99.blogspot.com</a>
+      <a href="https://www.threads.com/@dailygoods.inc_korea" target="_blank" rel="noopener">Threads · @dailygoods.inc_korea</a>
+    </div>
+    <p class="cr">© 2026 SHINLIFE AI</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var KEY = {
+    svc: 'inquiry.service',
+    name: 'inquiry.name',
+    memo: 'inquiry.memo'
+  };
+
+  function get(k) {
+    try { return localStorage.getItem(k); } catch (e) { return null; }
+  }
+  function set(k, v) {
+    try { localStorage.setItem(k, v); } catch (e) {}
+  }
+
+  var form = document.getElementById('f');
+  var nameEl = document.getElementById('nm');
+  var memoEl = document.getElementById('mm');
+  var sentEl = document.getElementById('sent');
+  var radios = form.querySelectorAll('input[name="svc"]');
+
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+
+  // 지난번에 적어 둔 내용 되살리기
+  var sSvc = get(KEY.svc);
+  if (sSvc) {
+    radios.forEach(function (r) { if (r.value === sSvc) r.checked = true; });
+  }
+  var sName = get(KEY.name);
+  if (sName !== null) nameEl.value = sName;
+  var sMemo = get(KEY.memo);
+  if (sMemo !== null) memoEl.value = sMemo;
+  if (sName || sMemo || sSvc) sentEl.classList.add('on');
+
+  function choose(value) {
+    radios.forEach(function (r) { r.checked = (r.value === value); });
+    set(KEY.svc, value);
+    sentEl.classList.add('on');
+  }
+
+  radios.forEach(function (r) {
+    r.addEventListener('change', function () {
+      if (r.checked) choose(r.value);
+    });
+  });
+
+  nameEl.addEventListener('input', function () {
+    set(KEY.name, nameEl.value);
+    sentEl.classList.add('on');
+  });
+  memoEl.addEventListener('input', function () {
+    set(KEY.memo, memoEl.value);
+    sentEl.classList.add('on');
+  });
+
+  // '출시 알림 받기' → 관심 서비스를 미리 골라 두고 문의 칸으로
+  document.querySelectorAll('[data-pick]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      choose('7일 자기성찰 노트');
+      setTimeout(function () { memoEl.focus({ preventScroll: true }); }, 420);
+    });
+  });
+})();
+</script>
+</body>
+</html>
